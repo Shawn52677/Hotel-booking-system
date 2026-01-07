@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Room - Hotel Paradise</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* General Styles */
+    body {
+      font-family: 'Open Sans', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f8f8;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(90deg, #004d99, #0073e6);
+      padding: 1rem;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      width: 99%;
+      z-index: 10;
+    }
+
+    .navbar .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .navbar .nav-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .navbar .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+    }
+
+    .navbar .nav-links a:hover {
+      background-color: #0073e6;
+    }
+
+    /* Content */
+    .content {
+      text-align: center;
+      background-image: url('ImgBackground.jpg'); 
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      padding: 4rem 1rem;
+    }
+
+    .content h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .rooms-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2rem auto;
+      max-width: 1200px;
+    }
+
+    .room-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      flex: 1 1 calc(33% - 2rem);
+      max-width: 350px;
+    }
+
+    .room-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .room-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .room-card h2 {
+      font-size: 1.5rem;
+      margin: 1rem 0;
+      color: #333;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .room-card p {
+      padding: 0 1rem;
+      font-size: 1rem;
+      color: #666;
+    }
+
+    .book-btn {
+      display: inline-block;
+      margin: 1rem;
+      padding: 0.8rem 2rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #004d99, #0073e6);
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .book-btn:hover {
+      background: linear-gradient(90deg, #0073e6, #004d99);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      background-color: #004d99;
+      color: #fff;
+      padding: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .footer p {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">Hotel Paradise</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <h1 style="color: #333;">Book Your Room Now</h1>
+    <p style="color: #333;">Choose your perfect room and enjoy a luxurious stay.</p>
+    <div class="rooms-container">
+      <div class="room-card">
+        <img src="room1.jpg" alt="Room 1" class="room-image">
+        <h2>Special Room</h2>
+        <p>Spacious room with a single bed, premium amenities, and a stunning sea view.</p>
+        <form action="DetailsInformation.html" method="get">
+          <button type="submit" name="room-type" value="Special Room" class="book-btn">Book Now</button>
+        </form>        
+      </div>
+
+      <div class="room-card">
+        <img src="room2.jpg" alt="Room 2" class="room-image">
+        <h2>Budget Room</h2>
+        <p>A cozy room with modern facilities, perfect for solo travelers.</p>
+        <form action="DetailsInformation.html" method="get">
+          <button type="submit" name="room-type" value="Budget Room" class="book-btn">Book Now</button>
+        </form>
+        
+      </div>
+
+      <div class="room-card">
+        <img src="room3.jpg" alt="Room 3" class="room-image">
+        <h2>Family Room</h2>
+        <p>Spacious and comfortable, designed to make your family stay enjoyable.</p>
+        <form action="DetailsInformation.html" method="get">
+          <button type="submit" name="room-type" value="Family Room" class="book-btn">Book Now</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>&copy; 2024 Hotel Paradise. All Rights Reserved.</p>
+  </div>
+</body>
+</html>

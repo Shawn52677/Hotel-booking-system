@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Page</title>
+    <link rel="stylesheet" href="Payment.css">
+</head>
+<body>
+
+    <!-- Navbar Section -->
+    <div class="navbar">
+        <div class="logo">Hotel Booking</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="BookRoom.html">Book Room</a>
+            <a href="UserID.html">Book History</a>
+        </div>
+    </div>
+
+    <!-- Payment Section -->
+    <div class="payment-container">
+        <h2>Payment Information</h2>
+        <form action="payment.php" method="POST">
+            <!-- Discount Code Section -->
+            <div class="form-group">
+                <label for="discount-code">Discount Code (Optional):</label>
+                <input type="text" id="discount-code" name="discount-code" placeholder="Enter your discount code">
+            </div>
+
+            <!-- Total Section -->
+            <div class="total-section">
+                <span>Total Amount:</span>
+                <span id="total-amount">$<?php echo number_format($totalAmount, 2); ?></span>
+            </div>
+
+            <div class="total-section">
+                <span>Discount Applied:</span>
+                <span id="discount-amount">$<?php echo number_format($discountAmount, 2); ?></span>
+            </div>
+
+            <div class="total-section">
+                <span>Final Amount:</span>
+                <span id="final-amount">$<?php echo number_format($finalAmount, 2); ?></span>
+            </div>
+
+            <button type="submit">Complete Payment</button>
+        </form>
+    </div>
+
+    <!-- Footer Section -->
+    <div class="footer">
+        <p>&copy; 2024 Hotel Booking. All rights reserved.</p>
+    </div>
+
+</body>
+</html>

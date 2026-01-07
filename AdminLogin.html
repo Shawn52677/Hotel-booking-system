@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="AdminLogin.css">
+    <title>Admin Login</title>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">Admin Panel</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+        </div>
+    </div>
+
+    <!-- Login Form -->
+    <div class="login-card">
+        <div class="form-header">
+            <h2>Welcome Back!</h2>
+            <p>Log in to manage the admin dashboard.</p>
+        </div>
+
+        <form action="AdminLogin.php" method="post">
+            <div class="img-container">
+                <img src="Person.png" alt="Admin Avatar" class="avatar">
+            </div>
+
+            <div class="form-body">
+                <label for="uname">Username</label>
+                <input type="text" id="uname" name="uname" placeholder="Enter your username" required>
+
+                <label for="psw">Password</label>
+                <input type="password" id="psw" name="psw" placeholder="Enter your password" required>
+
+                <button type="submit" class="login-btn">Log In</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>&copy; 2024 Admin Dashboard. All rights reserved.</p>
+    </div>
+
+</body>
+</html>

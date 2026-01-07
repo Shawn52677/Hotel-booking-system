@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Paradise - Your Gateway to Comfort</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+            scroll-behavior: smooth;
+        }
+
+        #chatbox {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background-color: white;
+        padding: 10px;
+        width: 300px;
+        height: 400px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        z-index: 1000;
+    }
+    #chatbox #messages {
+        flex: 1;
+        overflow-y: auto;
+        margin-bottom: 10px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        height: 90%;
+        color: black; /* Ensures text in messages is black */
+    }
+    #chatbox input {
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        width: 100%;
+        color: black; /* Ensures text typed in input is black */
+    }
+
+    .user {
+        color: black; /* User messages in black */
+    }
+
+    .bot {
+        color: black; /* Bot messages in black */
+    }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, #004d99, #0073e6);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 99%;
+            z-index: 10;
+        }
+
+        .navbar .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .navbar .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .navbar .nav-links a:hover {
+            background-color: #0073e6;
+        }
+
+        /* Welcome Section */
+        .welcome {
+            text-align: center;
+            background-image: url('hotel.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 6rem 1rem;
+            color: #fff;
+            position: relative;
+            height: 100vh;
+        }
+
+        .welcome h1 {
+            font-size: 4rem;
+            font-family: 'Playfair Display', serif;
+            margin-top: 6rem;
+        }
+
+        .welcome p {
+            font-size: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .action-button {
+            display: inline-block;
+            background: linear-gradient(90deg, #004d99, #0073e6);
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 0.8rem 2rem;
+            margin: 0.5rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .action-button:hover {
+            background: linear-gradient(90deg, #0073e6, #004d99);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .admin-trigger {
+        color: inherit; /* Match the logo's color */
+        font-weight: inherit;
+        cursor: pointer;
+        position: relative;
+        } 
+        
+        .admin-trigger::after {
+        content: ''; /* Add an invisible clickable area */
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        }
+
+        /* Prevent accidental clicks with explicit targeting */
+        .admin-trigger:hover {
+        text-decoration: underline;
+        color: #ffd700; /* Optional: Highlight the 'e' on hover */
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 1.2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        /* Features Section */
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            padding: 3rem;
+            background-color: #fff;
+            gap: 2rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            flex: 1 1 calc(33% - 2rem);
+            padding: 1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-item img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            margin-bottom: 1rem;
+        }
+
+        .feature-item h3 {
+            font-size: 1.5rem;
+            margin: 0.5rem 0;
+            color: #333;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Statistics Section */
+        .statistics {
+            background: linear-gradient(120deg, #004d99, #0073e6);
+            padding: 4rem 2rem;
+            color: #fff;
+            text-align: center;
+        }
+
+        .statistics h2 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 2rem;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            flex: 1 1 calc(25% - 1rem);
+            font-size: 2rem;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-item span {
+            font-size: 4rem;
+            display: block;
+            color: #ffd700;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 4rem 2rem;
+            text-align: center;
+            background-color: #e6f2ff;
+        }
+
+        .testimonials h2 {
+            color: #004d99;
+        }
+
+        .testimonial-item {
+            margin: 1rem auto;
+            max-width: 600px;
+            background-color: #fff;
+            padding: 1rem;
+            border-radius: 5px;
+            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonial-item p {
+            font-style: italic;
+        }
+
+        .testimonial-item .author {
+            text-align: right;
+            font-weight: bold;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #004d99, #0073e6);
+            color: #fff;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .contact-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 2rem;
+        }
+
+        .contact-info, .contact-form {
+            flex: 1 1 300px;
+            max-width: 45%;
+            padding: 1rem;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 80%;
+            padding: 0.8rem;
+            margin-bottom: 0.4em;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            color: #333;
+            background: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #004d99, #0073e6);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .contact-form button:hover {
+            background: linear-gradient(90deg, #0073e6, #004d99);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            background-color: #004d99;
+            color: #fff;
+            padding: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .footer p {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">
+            Hotel Paradis<span class="admin-trigger" title="Admin Login">e</span>
+        </div>
+
+        <div id="chatbox">
+            <div id="messages"></div>
+            <input type="text" id="userInput" placeholder="Type a message..." />
+        </div>
+
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#statistics">Statistics</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#footer">Contact</a>
+        </div>
+    </div>
+
+    <div class="welcome">
+        <h1>Welcome to Hotel Paradise</h1>
+        <p>Your luxurious getaway for an unforgettable stay.</p>
+        <div class="button-container">
+            <a href="BookRoom.html" class="action-button">Book Room</a>
+            <a href="UserID.html" class="action-button">Book History</a>
+            <a href="CancelBooking.php" class="action-button">Cancel Booking</a>
+        </div>
+        <div class="scroll-down">Scroll Down ⬇️</div>
+    </div>
+
+    <section id="features" class="features">
+        <div class="feature-item">
+            <img src="spa.jpg" alt="Spa">
+            <h3>Spa & Wellness</h3>
+            <p>Relax and rejuvenate with our luxury spa treatments.</p>
+        </div>
+        <div class="feature-item">
+            <img src="pool.jpg" alt="Infinity Pool">
+            <h3>Infinity Pool</h3>
+            <p>Enjoy a refreshing dip with stunning views.</p>
+        </div>
+        <div class="feature-item">
+            <img src="dining.jpg" alt="Dining">
+            <h3>Gourmet Dining</h3>
+            <p>Indulge in exquisite dishes prepared by top chefs.</p>
+        </div>
+    </section>
+
+    <section id="statistics" class="statistics">
+        <h2>Our Achievements</h2>
+        <div class="stats-container">
+            <div class="stat-item">
+                <span>500+</span>
+                <p>Happy Customers</p>
+            </div>
+            <div class="stat-item">
+                <span>100+</span>
+                <p>Rooms Booked</p>
+            </div>
+            <div class="stat-item">
+                <span>5</span>
+                <p>Star Rating</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="testimonials">
+        <h2>What Our Guests Say</h2>
+        <div class="testimonial-item">
+            <p>"The stay was amazing, with top-notch service!"</p>
+            <div class="author">- John Doe</div>
+        </div>
+    </section>
+
+    <section id="footer" class="footer">
+        <p>&copy; 2024 Hotel Paradise. All Rights Reserved.</p>
+    </section>
+
+    <script>
+        // Chatbot functionality
+        document.addEventListener("DOMContentLoaded", () => {
+            const messagesContainer = document.getElementById("messages");
+            const userInput = document.getElementById("userInput");
+
+            function addMessage(message, sender) {
+                const messageElement = document.createElement("div");
+                messageElement.classList.add(sender);
+                messageElement.textContent = message;
+                messagesContainer.appendChild(messageElement);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }
+
+            function sendToBot(userMessage) {
+                setTimeout(() => {
+                    addMessage("I'm here to help! How can I assist you?", "bot");
+                }, 1000);
+            }
+
+            userInput.addEventListener("keypress", (e) => {
+                if (e.key === "Enter" && userInput.value.trim() !== "") {
+                    const userMessage = userInput.value.trim();
+                    addMessage(userMessage, "user");
+                    userInput.value = "";
+                    sendToBot(userMessage);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

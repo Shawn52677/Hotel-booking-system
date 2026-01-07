@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Booking</title>
+    <link rel="stylesheet" href="UserID.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo">Hotel Booking</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+        </div>
+    </div>
+
+    <!-- Container -->
+    <div class="container">
+        <h2>Search User Booking</h2>
+        <form action="UserID.php" method="get">
+            <label for="userId">Enter User ID:</label>
+            <input type="text" id="userId" name="userId" placeholder="Enter User ID" required>
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>&copy; 2024 Hotel Booking. All rights reserved.</p>
+    </div>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const container = document.querySelector('.container');
+            const table = document.querySelector('table');
+    
+            // Check if the table exists and adjust the container
+            if (table) {
+                container.classList.add('table-visible');
+            } else {
+                container.classList.remove('table-visible');
+            }
+        });
+    </script>
+</body>
+</html>
